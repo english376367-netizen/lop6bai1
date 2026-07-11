@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Vận Dụng: Thì Hiện Tại Đơn</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #1a365d;
+            text-align: center;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 22px;
+        }
+        h2 {
+            color: #4a5568;
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .quiz-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            border-left: 4px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .quiz-item.correct {
+            border-left-color: #48bb78;
+            background-color: #f0fff4;
+        }
+        .quiz-item.incorrect {
+            border-left-color: #f56565;
+            background-color: #fff5f5;
+        }
+        .question-text {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        input[type="text"] {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 150px;
+            margin: 0 5px;
+            font-family: inherit;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49,130,206,0.1.5);
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #2b6cb0;
+        }
+        .score-board {
+            display: none;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+        }
+        .explanation {
+            display: none;
+            margin-top: 10px;
+            font-size: 13.5px;
+            color: #4a5568;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        .badge.correct { background-color: #c6f6d5; color: #22543d; }
+        .badge.incorrect { background-color: #fed7d7; color: #742a2a; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài Tập Vận Dụng</h1>
+    <h2>Give the correct form of verbs (Chia dạng đúng của động từ trong ngoặc ở thì Hiện tại đơn)</h2>
+
+    <form id="quizForm">
+        <!-- Q1 -->
+        <div class="quiz-item" id="q1_box">
+            <div class="question-text">
+                1. Robin (play) <input type="text" id="q1" data-ans="plays"> football every Sunday.
+            </div>
+            <div class="explanation" id="q1_exp"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-item" id="q2_box">
+            <div class="question-text">
+                2. We (have) <input type="text" id="q2" data-ans="have"> a holiday in December every year.
+            </div>
+            <div class="explanation" id="q2_exp"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-item" id="q3_box">
+            <div class="question-text">
+                3. He often (go) <input type="text" id="q3" data-ans="goes"> to work late.
+            </div>
+            <div class="explanation" id="q3_exp"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-item" id="q4_box">
+            <div class="question-text">
+                4. The moon (circle) <input type="text" id="q4" data-ans="circles"> around the earth.
+            </div>
+            <div class="explanation" id="q4_exp"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-item" id="q5_box">
+            <div class="question-text">
+                5. The flight (start) <input type="text" id="q5" data-ans="starts"> at 6 a.m every Thursday.
+            </div>
+            <div class="explanation" id="q5_exp"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-item" id="q6_box">
+            <div class="question-text">
+                6. Peter (not/ study) <input type="text" id="q6" data-ans="doesn't study"> very hard. He never gets high scores.
+            </div>
+            <div class="explanation" id="q6_exp"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="quiz-item" id="q7_box">
+            <div class="question-text">
+                7. My mother often (teach) <input type="text" id="q7" data-ans="teaches"> me English on Saturday evenings.
+            </div>
+            <div class="explanation" id="q7_exp"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="quiz-item" id="q8_box">
+            <div class="question-text">
+                8. I like Maths but she (like) <input type="text" id="q8" data-ans="likes"> Literature.
+            </div>
+            <div class="explanation" id="q8_exp"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="quiz-item" id="q9_box">
+            <div class="question-text">
+                9. My sister (wash) <input type="text" id="q9" data-ans="washes"> dishes every day.
+            </div>
+            <div class="explanation" id="q9_exp"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="quiz-item" id="q10_box">
+            <div class="question-text">
+                10. They (not/ have) <input type="text" id="q10" data-ans="don't have"> breakfast every morning.
+            </div>
+            <div class="explanation" id="q10_exp"></div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="quiz-item" id="q11_box">
+            <div class="question-text">
+                11. (not/ forget) <input type="text" id="q11_1" data-ans="Don't forget"> to take your umbrella with you to London. You know it always (rain) <input type="text" id="q11_2" data-ans="rains"> in England.
+            </div>
+            <div class="explanation" id="q11_exp"></div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="quiz-item" id="q12_box">
+            <div class="question-text">
+                12. He (speak) <input type="text" id="q12_1" data-ans="speaks"> German so well because he (come) <input type="text" id="q12_2" data-ans="comes"> from Germany.
+            </div>
+            <div class="explanation" id="q12_exp"></div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="quiz-item" id="q13_box">
+            <div class="question-text">
+                13. <input type="text" id="q13_1" data-ans="Do"> you usually (go) <input type="text" id="q13_2" data-ans="go"> away for Christmas or you (stay) <input type="text" id="q13_3" data-ans="stay"> at home?
+            </div>
+            <div class="explanation" id="q13_exp"></div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="quiz-item" id="q14_box">
+            <div class="question-text">
+                14. Mary (swim) <input type="text" id="q14_1" data-ans="swims"> very well, but she (not/ run) <input type="text" id="q14_2" data-ans="doesn't run"> very fast.
+            </div>
+            <div class="explanation" id="q14_exp"></div>
+        </div>
+
+        <!-- Q16 (Note: Số thứ tự nhảy từ 14 lên 16 theo ảnh gốc) -->
+        <div class="quiz-item" id="q16_box">
+            <div class="question-text">
+                16. I (think) <input type="text" id="q16_1" data-ans="think"> your new hat (look) <input type="text" id="q16_2" data-ans="looks"> nice on you.
+            </div>
+            <div class="explanation" id="q16_exp"></div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="quiz-item" id="q17_box">
+            <div class="question-text">
+                17. How many lessons <input type="text" id="q17_1" data-ans="does"> she often (have) <input type="text" id="q17_2" data-ans="have"> a day?
+            </div>
+            <div class="explanation" id="q17_exp"></div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="quiz-item" id="q18_box">
+            <div class="question-text">
+                18. <input type="text" id="q18_1" data-ans="Do"> Jim and Joe <input type="text" id="q18_2" data-ans="water"> the flowers every week? (water)
+            </div>
+            <div class="explanation" id="q18_exp"></div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="quiz-item" id="q19_box">
+            <div class="question-text">
+                19. Kathy usually (sit) <input type="text" id="q19" data-ans="sits"> in front of the window during the class.
+            </div>
+            <div class="explanation" id="q19_exp"></div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="quiz-item" id="q20_box">
+            <div class="question-text">
+                20. Dogs (love) <input type="text" id="q20_1" data-ans="love"> bones, but they (not/ love) <input type="text" id="q20_2" data-ans="don't love"> cheese.
+            </div>
+            <div class="explanation" id="q20_exp"></div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="checkQuiz()">Nộp Bài & Xem Đáp Án</button>
+        </div>
+    </form>
+
+    <div class="score-board" id="scoreBoard"></div>
+</div>
+
+<script>
+    const explanations = {
+        q1: "<b>plays</b>: 'Robin' là chủ ngữ số ít ngôi thứ 3, động từ 'play' thêm '-s'.",
+        q2: "<b>have</b>: 'We' là chủ ngữ số nhiều, động từ giữ nguyên mẫu.",
+        q3: "<b>goes</b>: 'He' là chủ ngữ số ít, động từ kết thúc bằng '-o' nên thêm '-es'.",
+        q4: "<b>circles</b>: 'The moon' (Mặt trăng) là danh từ số ít chỉ sự thật hiển nhiên, thêm '-s'.",
+        q5: "<b>starts</b>: 'The flight' là chủ ngữ số ít, chỉ lịch trình thời gian biểu, thêm '-s'.",
+        q6: "<b>doesn't study</b>: Câu phủ định với chủ ngữ số ít 'Peter' mượn trợ động từ 'doesn't', động từ chính 'study' giữ nguyên.",
+        q7: "<b>teaches</b>: 'My mother' là số ít, động từ kết thúc bằng '-ch' nên thêm '-es'.",
+        q8: "<b>likes</b>: 'she' là chủ ngữ số ít ngôi thứ 3, động từ thêm '-s'.",
+        q9: "<b>washes</b>: 'My sister' là số ít, động từ kết thúc bằng '-sh' nên thêm '-es'.",
+        q10: "<b>don't have</b>: Câu phủ định với chủ ngữ số nhiều 'They' mượn trợ động từ 'don't', động từ giữ nguyên mẫu.",
+        q11: "<b>Don't forget / rains</b>: Vế đầu là câu mệnh lệnh phủ định đầu câu dùng 'Don't + V'. Vế sau 'it' là số ít nên 'rain' thêm '-s'.",
+        q12: "<b>speaks / comes</b>: Cả hai chủ ngữ đều là 'He' (số ít) nên cả 2 động từ đều phải thêm '-s'.",
+        q13: "<b>Do / go / stay</b>: Câu hỏi với chủ ngữ 'you' mượn trợ động từ 'Do' đảo lên đầu câu, động từ chính 'go' giữ nguyên. Vế sau là vế lựa chọn nối bằng 'or you', 'you' số nhiều nên động từ 'stay' giữ nguyên mẫu.",
+        q14: "<b>swims / doesn't run</b>: 'Mary' là số ít nên vế khẳng định thêm '-s' (swims), vế phủ định mượn trợ động từ số ít (doesn't run).",
+        q16: "<b>think / looks</b>: Chủ ngữ 'I' đi với động từ nguyên mẫu (think). Chủ ngữ 'your new hat' (chiếc mũ mới của bạn) là số ít nên động từ 'look' phải thêm '-s' (looks).",
+        q17: "<b>does / have</b>: Câu hỏi với từ để hỏi (How many...) và chủ ngữ 'she' số ít nên mượn trợ động từ 'does', động từ chính 'have' đưa về nguyên mẫu.",
+        q18: "<b>Do / water</b>: 'Jim and Joe' là 2 người (chủ ngữ số nhiều) nên câu hỏi mượn trợ động từ 'Do', động từ hành động 'water' (tưới cây) giữ nguyên.",
+        q19: "<b>sits</b>: 'Kathy' là chủ ngữ số ít, động từ 'sit' thêm '-s'.",
+        q20: "<b>love / don't love</b>: 'Dogs' là danh từ số nhiều nên vế khẳng định giữ nguyên mẫu (love), vế phủ định mượn trợ động từ số nhiều (don't love)."
+    };
+
+    function checkQuiz() {
+        let totalInputs = 0;
+        let correctCount = 0;
+        
+        // Danh sách các ID của câu hỏi để quét dữ liệu
+        const questions = [
+            { id: 'q1', box: 'q1_box', exp: 'q1_exp', keys: ['q1'] },
+            { id: 'q2', box: 'q2_box', exp: 'q2_exp', keys: ['q2'] },
+            { id: 'q3', box: 'q3_box', exp: 'q3_exp', keys: ['q3'] },
+            { id: 'q4', box: 'q4_box', exp: 'q4_exp', keys: ['q4'] },
+            { id: 'q5', box: 'q5_box', exp: 'q5_exp', keys: ['q5'] },
+            { id: 'q6', box: 'q6_box', exp: 'q6_exp', keys: ['q6'] },
+            { id: 'q7', box: 'q7_box', exp: 'q7_exp', keys: ['q7'] },
+            { id: 'q8', box: 'q8_box', exp: 'q8_exp', keys: ['q8'] },
+            { id: 'q9', box: 'q9_box', exp: 'q9_exp', keys: ['q9'] },
+            { id: 'q10', box: 'q10_box', exp: 'q10_exp', keys: ['q10'] },
+            { id: 'q11', box: 'q11_box', exp: 'q11_exp', keys: ['q11_1', 'q11_2'] },
+            { id: 'q12', box: 'q12_box', exp: 'q12_exp', keys: ['q12_1', 'q12_2'] },
+            { id: 'q13', box: 'q13_box', exp: 'q13_exp', keys: ['q13_1', 'q13_2', 'q13_3'] },
+            { id: 'q14', box: 'q14_box', exp: 'q14_exp', keys: ['q14_1', 'q14_2'] },
+            { id: 'q16', box: 'q16_box', exp: 'q16_exp', keys: ['q16_1', 'q16_2'] },
+            { id: 'q17', box: 'q17_box', exp: 'q17_exp', keys: ['q17_1', 'q17_2'] },
+            { id: 'q18', box: 'q18_box', exp: 'q18_exp', keys: ['q18_1', 'q18_2'] },
+            { id: 'q19', box: 'q19_box', exp: 'q19_exp', keys: ['q19'] },
+            { id: 'q20', box: 'q20_box', exp: 'q20_exp', keys: ['q20_1', 'q20_2'] }
+        ];
+
+        questions.forEach(q => {
+            let isItemCorrect = true;
+            q.keys.forEach(k => {
+                totalInputs++;
+                const inputEl = document.getElementById(k);
+                const userAns = inputEl.value.trim().toLowerCase();
+                const expectedAns = inputEl.getAttribute('data-ans').toLowerCase();
+                
+                // Chuẩn hóa một vài ký tự viết tắt nếu có
+                const normalizedUser = userAns.replace("’", "'");
+                const normalizedExpected = expectedAns.replace("’", "'");
+
+                if (normalizedUser === normalizedExpected) {
+                    correctCount++;
+                    inputEl.style.borderColor = "#48bb78";
+                    inputEl.style.backgroundColor = "#f0fff4";
+                } else {
+                    isItemCorrect = false;
+                    inputEl.style.borderColor = "#f56565";
+                    inputEl.style.backgroundColor = "#fff5f5";
+                }
+            });
+
+            const boxEl = document.getElementById(q.box);
+            const expEl = document.getElementById(q.exp);
+            
+            // Hiện giải thích bài làm
+            expEl.innerHTML = explanations[q.id];
+            expEl.style.display = "block";
+
+            if (isItemCorrect) {
+                boxEl.className = "quiz-item correct";
+            } else {
+                boxEl.className = "quiz-item incorrect";
+            }
+        });
+
+        // Hiển thị bảng điểm tổng quát
+        const scoreBoard = document.getElementById('scoreBoard');
+        scoreBoard.style.display = "block";
+        scoreBoard.innerHTML = `Kết quả của bạn: Đã đúng ${correctCount} / ${totalInputs} ô trống cần điền!`;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
